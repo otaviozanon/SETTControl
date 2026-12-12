@@ -1,0 +1,51 @@
+name: Board report
+description: A motherboard or fan isn't detected, can't be controlled, or shows an error.
+title: "[Board] "
+labels: ["board report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Reports like this are how new boards get supported.
+  - type: input
+    id: board
+    attributes:
+      label: Motherboard
+      description: Brand and model.
+      placeholder: SOYO SY-YL B550M
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happens?
+      options:
+        - "Board not supported / no fans found"
+        - "Some fans are missing"
+        - "Fans found but don't change speed"
+        - "Wrong temperature or RPM"
+        - "Error message"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Which fans are plugged where (CPU_FAN, SYS_FAN, hub, power supply), and what you expected.
+      placeholder: "CPU cooler on CPU_FAN, 2 case fans on a hub in SYS_FAN1"
+  - type: textarea
+    id: report
+    attributes:
+      label: Hardware report
+      description: |
+        SETTControl -> Settings -> Diagnostics -> **Create report and open issue** copies it to the clipboard; paste it here.
+        It holds board/CPU/GPU names, chip registers and temperatures; no serial numbers or file paths.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SETTControl version
+      placeholder: v1.0.0

@@ -1,0 +1,15 @@
+[workspace]
+resolver = "3"
+members = ["crates/sett-core", "crates/sett-hw", "crates/sett-app"]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+license = "GPL-3.0-only"
+
+[profile.release]
+# Smallest binary; the work per tick is too small for speed optimizations to matter.
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
